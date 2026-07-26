@@ -491,6 +491,7 @@ export default function AdminPage() {
         );
         const responseBody_o = await response_o.json();
         const members_a = responseBody_o.data.slice(1);
+        members_a.sort((a, b) => a.firstname.localeCompare(b.firstname, 'sv'));
         setMembers(members_a);
     }
 
@@ -913,9 +914,9 @@ export default function AdminPage() {
                                 />
                             </Col>
                             <Col>
-                                <Form.Select aria-label="Default select example" size="sm" onChange={(e) => validateMember(e.target.value)}>
+                                <Form.Select aria-label="Member names" size="sm" onChange={(e) => validateMember(e.target.value)}>
                                     <option value="0">Alla elever</option>
-                                    {members.map(member => <option key={member.id} value={member.id}>{member.firstname}</option>)}
+                                    {members.map(member => <option key={member.id} value={member.id}>{member.firstname} {member.lastname}</option>)}
                                 </Form.Select>
                             </Col>
                             <Col>
