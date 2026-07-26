@@ -26,6 +26,7 @@ export default function AdminPage() {
     const [events, setEvents] = useState([]);
     const [image, setImage] = useState({});
     const [members, setMembers] = useState([]);
+    const [currentMember, setCurrentMember] = useState({});
     const [showBookingModal, setShowBookingModal] = useState(false);
     const [booking, setBooking] = useState({});
     const [question, setQuestion] = useState("");
@@ -487,7 +488,7 @@ export default function AdminPage() {
 
     async function loadMembers() {
         const response_o = await fetch(
-            "https://korkort24.com/api/members/?fields=firstname,lastname",
+            "https://korkort24.com/api/members/?fields=firstname,lastname,email,confirmed",
         );
         const responseBody_o = await response_o.json();
         const members_a = responseBody_o.data.slice(1);
@@ -775,11 +776,16 @@ export default function AdminPage() {
         }
     }
 
-
-
     function validateMember(memberId_s) {
         console.log(memberId_s);
         setFilterOnMember(memberId_s);
+    }
+
+    function showMember(memberId) {
+        if(+memberId === 0) {
+            setCurrentMember({});
+        }
+        setCurrentMember(members.find((member) => member.id === +memberId));
     }
 
     return (
@@ -881,7 +887,39 @@ export default function AdminPage() {
                     </div>
                 </Tab>
 
-                <Tab eventKey="info" title="Info"></Tab>
+                <Tab eventKey="members" title="Medlemmar">
+                    <div
+                        className="p-2 mt-3"
+                        style={{
+                            overflowX: "hidden",
+                            overflowY: "scroll",
+                            maxHeight: "80vh",
+                        }}
+                    >
+                        <Row style={{ marginBottom: "20px", marginTop: "20px" }}>
+                            <Col>
+                                <Form.Select aria-label="Member names" size="sm" onChange={(e) => showMember(e.target.value)}>
+                                    <option value="0">Välj medlem</option>
+                                    {members.map(member => <option key={member.id} value={member.id}>{member.firstname} {member.lastname}</option>)}
+                                </Form.Select>
+                            </Col>
+                        </Row>
+                        <Row>
+                            <Col>
+                                {currentMember && <div className="bg-body p-2">
+                            
+                                    <div><strong>Namn: </strong>{currentMember.firstname} {currentMember.lastname}</div>
+
+                                    <div><strong>E-post: </strong>{currentMember.email}</div>
+
+                                    <div><strong>Har bekräftat sitt konto: </strong>{currentMember.confirmed ? 'Ja' :  'Nej'}</div>
+
+                                </div>}
+                                
+                            </Col>
+                        </Row>
+                    </div>
+                </Tab>
 
                 <Tab eventKey="bookings" title="Bokningar">
                     <div
