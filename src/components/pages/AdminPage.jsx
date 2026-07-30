@@ -1400,10 +1400,10 @@ export default function AdminPage() {
                     <Modal.Title>Bokning</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
-                    <p>Medlems ID: {booking.member_id}</p>
-                    {/* <p>Medlem: {(members.find(member => member.id === booking.member_id)).firstname} {(members.find(member => member.id === booking.member_id)).lastname}</p> */}
-                    <p>Start: {booking.start}</p>
-                    <p>Slut: {booking.end}</p>
+                    <p><strong>Medlems ID:</strong> {booking.member_id}</p>
+                    <p><strong>Medlem:</strong> {booking.member_id && members.length && ((members.find((member) => member.id === booking.member_id)).firstname + ' ' + (members.find((member) => member.id === booking.member_id)).lastname)}</p>
+                    <p><strong>Start:</strong> {booking && booking.start && (new Date(booking.start).toLocaleDateString("sv", options) + ' kl. ' + booking.start.substring(11, 16))}</p>
+                    <p><strong>Slut:</strong> {booking && booking.end && (new Date(booking.end).toLocaleDateString("sv", options) + ' kl. ' + booking.end.substring(11, 16))}</p>
                 </Modal.Body>
             </Modal>
         </div>
