@@ -89,6 +89,7 @@ span.page-link {
 }
 
 .question:hover {
+    cursor: pointer;
     text-decoration: underline;
 }
 
