@@ -10,6 +10,7 @@ export default function LoginButton(props) {
                 disabled={props.disabled}
                 size='sm'
                 variant='success'
+                onClick={window.document.getElementById('green-trafic-school').style.display = 'none'}
                 type='submit'>Logga in</Button>
                 
         </div>
