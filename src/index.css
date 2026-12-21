@@ -93,6 +93,19 @@ span.page-link {
     text-decoration: underline;
 }
 
+.question-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.question-details-close {
+    border: 0;
+    background: transparent;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
 .quiz {
     background-color: white;
 }

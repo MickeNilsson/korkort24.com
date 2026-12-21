@@ -38,6 +38,7 @@ export default function AdminPage() {
     const [showAddQuestionModal, setShowAddQuestionModal] = useState(false);
     const [showDeleteSectionModal, setShowDeleteSectionModal] = useState(false);
     const [showQuestionsModal, setShowQuestionsModal] = useState(false);
+    const [expandedQuestionId, setExpandedQuestionId] = useState(null);
     const [startTime, setStartTime] = useState("");
     const [datesOfWeek, setDatesOfWeek] = useState([]);
 
@@ -1382,14 +1383,37 @@ export default function AdminPage() {
                         .find((category_o) => category_o.name === showQuestionsModal)
                         ?.questions.map((question_o) => (
                             <div key={question_o.id} className="mb-1">
-                                <h6 className="question">
+                                <h6
+                                    className="question"
+                                    onClick={() =>
+                                        setExpandedQuestionId(question_o.id)
+                                    }
+                                >
                                     {question_o.name}
                                     <i
-                                        onClick={() => deleteQuestion(question_o.id)}
+                                        onClick={(event) => {
+                                            event.stopPropagation();
+                                            deleteQuestion(question_o.id);
+                                        }}
                                         role="button"
                                         className="mx-2 bi bi-trash"
                                     ></i>
                                 </h6>
+                                {expandedQuestionId === question_o.id && (
+                                    <div className="question-details">
+                                        {question_o.name}
+                                        <button
+                                            type="button"
+                                            className="question-details-close"
+                                            aria-label="Close question details"
+                                            onClick={() =>
+                                                setExpandedQuestionId(null)
+                                            }
+                                        >
+                                            &times;
+                                        </button>
+                                    </div>
+                                )}
                             </div>
                         ))}
                 </Modal.Body>
