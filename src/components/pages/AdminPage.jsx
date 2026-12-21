@@ -1385,9 +1385,10 @@ export default function AdminPage() {
                             <div key={question_o.id} className="mb-1">
                                 <h6
                                     className="question"
-                                    onClick={() =>
-                                        setExpandedQuestionId(question_o.id)
-                                    }
+                                    onClick={() => {
+                                        console.log(question_o);
+                                        setExpandedQuestionId(question_o.id);
+                                    }}
                                 >
                                     {question_o.name}
                                     <i
