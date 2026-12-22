@@ -290,6 +290,16 @@ export default function AdminPage() {
         }));
     }
 
+    async function updateAnswerCorrect(questionId_s, answerId_s) {
+        await updateQuestion(questionId_s, (question_o) => ({
+            ...question_o,
+            answers: question_o.answers.map((answer_o) => ({
+                ...answer_o,
+                isCorrect: answer_o.id === answerId_s,
+            })),
+        }));
+    }
+
     async function deleteSection(sectionName_s) {
         const updatedQuiz_a = quiz.filter(
             (section) => section.name !== sectionName_s,
@@ -1478,25 +1488,43 @@ export default function AdminPage() {
                                                     )}
                                                     {question_o.answers.map(
                                                         (answer_o, index) => (
-                                                            <input
+                                                            <div
                                                                 key={answer_o.id}
-                                                                id={`question-answer-${question_o.id}-${answer_o.id}`}
-                                                                type="text"
-                                                                className="question-details-input"
-                                                                defaultValue={
-                                                                    answer_o.name
-                                                                }
-                                                                aria-label={`Answer ${index + 1}`}
-                                                                onBlur={(event) =>
-                                                                    updateAnswerName(
-                                                                        question_o.id,
-                                                                        answer_o.id,
-                                                                        event
-                                                                            .target
-                                                                            .value,
-                                                                    )
-                                                                }
-                                                            />
+                                                                className="question-answer-row"
+                                                            >
+                                                                <input
+                                                                    id={`question-answer-${question_o.id}-${answer_o.id}`}
+                                                                    type="text"
+                                                                    className="question-details-input"
+                                                                    defaultValue={
+                                                                        answer_o.name
+                                                                    }
+                                                                    aria-label={`Answer ${index + 1}`}
+                                                                    onBlur={(event) =>
+                                                                        updateAnswerName(
+                                                                            question_o.id,
+                                                                            answer_o.id,
+                                                                            event
+                                                                                .target
+                                                                                .value,
+                                                                        )
+                                                                    }
+                                                                />
+                                                                <input
+                                                                    type="radio"
+                                                                    name={`correct-answer-${question_o.id}`}
+                                                                    checked={
+                                                                        answer_o.isCorrect
+                                                                    }
+                                                                    aria-label={`Mark answer ${index + 1} as correct`}
+                                                                    onChange={() =>
+                                                                        updateAnswerCorrect(
+                                                                            question_o.id,
+                                                                            answer_o.id,
+                                                                        )
+                                                                    }
+                                                                />
+                                                            </div>
                                                         ),
                                                     )}
                                                 </div>

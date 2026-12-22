@@ -116,6 +116,18 @@ span.page-link {
     margin-top: 0.5rem;
 }
 
+.question-answer-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.question-answer-row .question-details-input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+}
+
 .question-details-close {
     border: 0;
     background: transparent;
