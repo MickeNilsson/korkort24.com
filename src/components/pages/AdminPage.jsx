@@ -1468,10 +1468,19 @@ export default function AdminPage() {
                                                     }
                                                 />
                                                 <div className="question-details-answers">
+                                                    {question_o.answers.length >
+                                                        0 && (
+                                                        <label
+                                                            htmlFor={`question-answer-${question_o.id}-${question_o.answers[0].id}`}
+                                                        >
+                                                            Svar
+                                                        </label>
+                                                    )}
                                                     {question_o.answers.map(
                                                         (answer_o, index) => (
                                                             <input
                                                                 key={answer_o.id}
+                                                                id={`question-answer-${question_o.id}-${answer_o.id}`}
                                                                 type="text"
                                                                 className="question-details-input"
                                                                 defaultValue={
