@@ -1533,6 +1533,13 @@ export default function AdminPage() {
                                                         )
                                                     }
                                                 />
+                                                {question_o.image && (
+                                                    <img
+                                                        className="question-image"
+                                                        src={`https://korkort24.com/api/quizimages/${question_o.image}`}
+                                                        alt={`Image for ${question_o.name}`}
+                                                    />
+                                                )}
                                                 <div className="question-details-answers">
                                                     {question_o.answers.length >
                                                         0 && (
