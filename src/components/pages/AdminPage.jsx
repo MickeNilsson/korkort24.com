@@ -300,6 +300,19 @@ export default function AdminPage() {
         }));
     }
 
+    async function addAnswer(questionId_s) {
+        const newAnswer_o = {
+            id: generateUUID(),
+            isCorrect: false,
+            name: "",
+        };
+
+        await updateQuestion(questionId_s, (question_o) => ({
+            ...question_o,
+            answers: [...question_o.answers, newAnswer_o],
+        }));
+    }
+
     async function deleteSection(sectionName_s) {
         const updatedQuiz_a = quiz.filter(
             (section) => section.name !== sectionName_s,
@@ -1527,6 +1540,17 @@ export default function AdminPage() {
                                                             </div>
                                                         ),
                                                     )}
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-outline-primary btn-sm"
+                                                        onClick={() =>
+                                                            addAnswer(
+                                                                question_o.id,
+                                                            )
+                                                        }
+                                                    >
+                                                        Lägg till svar
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
