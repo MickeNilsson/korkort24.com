@@ -94,9 +94,24 @@ span.page-link {
 }
 
 .question-details {
+    width: 100%;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.question-details .card {
+    width: 100%;
+}
+
+.question-details .card-body {
+    position: relative;
+}
+
+.question-details-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 2rem;
 }
 
 .question-details-close {

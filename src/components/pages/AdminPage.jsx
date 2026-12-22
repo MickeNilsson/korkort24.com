@@ -254,6 +254,24 @@ export default function AdminPage() {
         await saveQuiz(quiz);
     }
 
+    async function updateQuestionName(questionId_s, name_s) {
+        const updatedQuiz_a = quiz.map((category_o) => ({
+            ...category_o,
+            questions: category_o.questions.map((question_o) =>
+                question_o.id === questionId_s
+                    ? { ...question_o, name: name_s }
+                    : question_o,
+            ),
+        }));
+        const response_o = await saveQuiz(updatedQuiz_a);
+
+        if (!response_o.ok) {
+            throw new Error("Failed to save the question name.");
+        }
+
+        setQuiz(updatedQuiz_a);
+    }
+
     async function deleteSection(sectionName_s) {
         const updatedQuiz_a = quiz.filter(
             (section) => section.name !== sectionName_s,
@@ -610,7 +628,7 @@ export default function AdminPage() {
     }
 
     async function saveQuiz(quiz_o) {
-        await fetch("https://korkort24.com/api/quiz/", {
+        return fetch("https://korkort24.com/api/quiz/", {
             method: "POST",
             headers: {
                 Accept: "application/json",
@@ -1402,7 +1420,6 @@ export default function AdminPage() {
                                 </h6>
                                 {expandedQuestionId === question_o.id && (
                                     <div className="question-details">
-                                        {question_o.name}
                                         <button
                                             type="button"
                                             className="question-details-close"
@@ -1413,6 +1430,21 @@ export default function AdminPage() {
                                         >
                                             &times;
                                         </button>
+                                        <div className="card">
+                                            <div className="card-body">
+                                                <input
+                                                    type="text"
+                                                    className="question-details-input"
+                                                    defaultValue={question_o.name}
+                                                    onBlur={(event) =>
+                                                        updateQuestionName(
+                                                            question_o.id,
+                                                            event.target.value,
+                                                        )
+                                                    }
+                                                />
+                                            </div>
+                                        </div>
                                     </div>
                                 )}
                             </div>
