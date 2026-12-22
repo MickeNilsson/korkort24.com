@@ -263,7 +263,7 @@ span.page-link {
     text-decoration: underline;
 }
 
-.bi-trash:hover {
+.bi-trash:not(:disabled):hover {
     color: red;
 }
 

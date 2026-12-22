@@ -1550,6 +1550,9 @@ export default function AdminPage() {
                                                                         type="button"
                                                                         className="bi bi-trash question-answer-delete"
                                                                         aria-label={`Delete answer ${index + 1}`}
+                                                                        disabled={
+                                                                            answer_o.isCorrect
+                                                                        }
                                                                         onClick={() =>
                                                                             deleteAnswer(
                                                                                 question_o.id,
