@@ -1552,47 +1552,42 @@ export default function AdminPage() {
                                                     }
                                                 />
                                                 {question_o.image && (
-                                                    <>
-                                                        <img
-                                                            className="question-image"
-                                                            src={`https://korkort24.com/api/quizimages/${question_o.image}?v=${imageRevision}`}
-                                                            alt={`Image for ${question_o.name}`}
-                                                        />
-                                                        <label
-                                                            htmlFor={`question-image-${question_o.id}`}
-                                                        >
-                                                            Byt bild
-                                                        </label>
-                                                        <Form.Control
-                                                            id={`question-image-${question_o.id}`}
-                                                            type="file"
-                                                            accept="image/*"
-                                                            size="sm"
-                                                            className="mt-2"
-                                                            onChange={async (
-                                                                event,
-                                                            ) => {
-                                                                const input_o =
-                                                                    event.currentTarget;
-                                                                const imageFile_o =
-                                                                    input_o.files?.[0];
-
-                                                                if (
-                                                                    !imageFile_o
-                                                                ) {
-                                                                    return;
-                                                                }
-
-                                                                await replaceQuestionImage(
-                                                                    question_o.id,
-                                                                    imageFile_o,
-                                                                );
-                                                                input_o.value =
-                                                                    "";
-                                                            }}
-                                                        />
-                                                    </>
+                                                    <img
+                                                        className="question-image"
+                                                        src={`https://korkort24.com/api/quizimages/${question_o.image}?v=${imageRevision}`}
+                                                        alt={`Image for ${question_o.name}`}
+                                                    />
                                                 )}
+                                                <label
+                                                    htmlFor={`question-image-${question_o.id}`}
+                                                >
+                                                    {question_o.image
+                                                        ? "Byt bild"
+                                                        : "Lägg till bild"}
+                                                </label>
+                                                <Form.Control
+                                                    id={`question-image-${question_o.id}`}
+                                                    type="file"
+                                                    accept="image/*"
+                                                    size="sm"
+                                                    className="mt-2"
+                                                    onChange={async (event) => {
+                                                        const input_o =
+                                                            event.currentTarget;
+                                                        const imageFile_o =
+                                                            input_o.files?.[0];
+
+                                                        if (!imageFile_o) {
+                                                            return;
+                                                        }
+
+                                                        await replaceQuestionImage(
+                                                            question_o.id,
+                                                            imageFile_o,
+                                                        );
+                                                        input_o.value = "";
+                                                    }}
+                                                />
                                                 <div className="question-details-answers">
                                                     {question_o.answers.length >
                                                         0 && (
