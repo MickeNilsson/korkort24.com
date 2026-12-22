@@ -313,6 +313,15 @@ export default function AdminPage() {
         }));
     }
 
+    async function deleteAnswer(questionId_s, answerId_s) {
+        await updateQuestion(questionId_s, (question_o) => ({
+            ...question_o,
+            answers: question_o.answers.filter(
+                (answer_o) => answer_o.id !== answerId_s,
+            ),
+        }));
+    }
+
     async function deleteSection(sectionName_s) {
         const updatedQuiz_a = quiz.filter(
             (section) => section.name !== sectionName_s,
@@ -1537,6 +1546,17 @@ export default function AdminPage() {
                                                                         )
                                                                     }
                                                                 />
+                                                                    <button
+                                                                        type="button"
+                                                                        className="bi bi-trash question-answer-delete"
+                                                                        aria-label={`Delete answer ${index + 1}`}
+                                                                        onClick={() =>
+                                                                            deleteAnswer(
+                                                                                question_o.id,
+                                                                                answer_o.id,
+                                                                            )
+                                                                        }
+                                                                    />
                                                             </div>
                                                         ),
                                                     )}
