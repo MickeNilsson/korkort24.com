@@ -104,14 +104,16 @@ span.page-link {
     width: 100%;
 }
 
-.question-details .card-body {
-    position: relative;
-}
-
 .question-details-input {
     width: 100%;
     box-sizing: border-box;
-    padding-right: 2rem;
+}
+
+.question-details-answers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
 }
 
 .question-details-close {

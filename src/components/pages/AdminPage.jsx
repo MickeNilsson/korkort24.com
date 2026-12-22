@@ -254,22 +254,40 @@ export default function AdminPage() {
         await saveQuiz(quiz);
     }
 
-    async function updateQuestionName(questionId_s, name_s) {
+    async function updateQuestion(questionId_s, updateQuestion_o) {
         const updatedQuiz_a = quiz.map((category_o) => ({
             ...category_o,
             questions: category_o.questions.map((question_o) =>
                 question_o.id === questionId_s
-                    ? { ...question_o, name: name_s }
+                    ? updateQuestion_o(question_o)
                     : question_o,
             ),
         }));
         const response_o = await saveQuiz(updatedQuiz_a);
 
         if (!response_o.ok) {
-            throw new Error("Failed to save the question name.");
+            throw new Error("Failed to save the question.");
         }
 
         setQuiz(updatedQuiz_a);
+    }
+
+    async function updateQuestionName(questionId_s, name_s) {
+        await updateQuestion(questionId_s, (question_o) => ({
+            ...question_o,
+            name: name_s,
+        }));
+    }
+
+    async function updateAnswerName(questionId_s, answerId_s, name_s) {
+        await updateQuestion(questionId_s, (question_o) => ({
+            ...question_o,
+            answers: question_o.answers.map((answer_o) =>
+                answer_o.id === answerId_s
+                    ? { ...answer_o, name: name_s }
+                    : answer_o,
+            ),
+        }));
     }
 
     async function deleteSection(sectionName_s) {
@@ -1443,6 +1461,30 @@ export default function AdminPage() {
                                                         )
                                                     }
                                                 />
+                                                <div className="question-details-answers">
+                                                    {question_o.answers.map(
+                                                        (answer_o, index) => (
+                                                            <input
+                                                                key={answer_o.id}
+                                                                type="text"
+                                                                className="question-details-input"
+                                                                defaultValue={
+                                                                    answer_o.name
+                                                                }
+                                                                aria-label={`Answer ${index + 1}`}
+                                                                onBlur={(event) =>
+                                                                    updateAnswerName(
+                                                                        question_o.id,
+                                                                        answer_o.id,
+                                                                        event
+                                                                            .target
+                                                                            .value,
+                                                                    )
+                                                                }
+                                                            />
+                                                        ),
+                                                    )}
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
