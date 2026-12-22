@@ -1450,7 +1450,13 @@ export default function AdminPage() {
                                         </button>
                                         <div className="card">
                                             <div className="card-body">
+                                                <label
+                                                    htmlFor={`question-name-${question_o.id}`}
+                                                >
+                                                    Fråga
+                                                </label>
                                                 <input
+                                                    id={`question-name-${question_o.id}`}
                                                     type="text"
                                                     className="question-details-input"
                                                     defaultValue={question_o.name}
