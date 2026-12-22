@@ -659,7 +659,9 @@ export default function AdminPage() {
     async function saveNewQuestion(e) {
         e.preventDefault();
 
-        const answerRadios = document.getElementsByName("answer");
+        const answerRadios = e.currentTarget.querySelectorAll(
+            'input[type="radio"]',
+        );
 
         const section_o = quiz.find(
             (quiz_o) => quiz_o.name === showAddQuestionModal,
