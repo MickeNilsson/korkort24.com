@@ -334,6 +334,26 @@ export default function AdminPage() {
         setShowDeleteSectionModal(false);
     }
 
+    async function updateSectionName(sectionName_s, updatedName_s) {
+        if (sectionName_s === updatedName_s) {
+            return;
+        }
+
+        const updatedQuiz_a = quiz.map((category_o) =>
+            category_o.name === sectionName_s
+                ? { ...category_o, name: updatedName_s }
+                : category_o,
+        );
+        const response_o = await saveQuiz(updatedQuiz_a);
+
+        if (!response_o.ok) {
+            throw new Error("Failed to save the section name.");
+        }
+
+        setQuiz(updatedQuiz_a);
+        setShowQuestionsModal(updatedName_s);
+    }
+
     function generateUUID() {
         // Public Domain/MIT
         var d = new Date().getTime(); //Timestamp
@@ -1444,7 +1464,21 @@ export default function AdminPage() {
                 onHide={() => setShowQuestionsModal(false)}
             >
                 <Modal.Header closeButton>
-                    <Modal.Title>{showQuestionsModal}</Modal.Title>
+                    <Modal.Title>
+                        <input
+                            key={showQuestionsModal}
+                            type="text"
+                            className="form-control"
+                            aria-label="Section name"
+                            defaultValue={showQuestionsModal}
+                            onBlur={(event) =>
+                                updateSectionName(
+                                    showQuestionsModal,
+                                    event.target.value,
+                                )
+                            }
+                        />
+                    </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                     {quiz
