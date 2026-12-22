@@ -25,6 +25,7 @@ export default function AdminPage() {
     const [duration, setDuration] = useState("");
     const [events, setEvents] = useState([]);
     const [image, setImage] = useState({});
+    const [imageRevision, setImageRevision] = useState(0);
     const [members, setMembers] = useState([]);
     const [currentMember, setCurrentMember] = useState({});
     const [showBookingModal, setShowBookingModal] = useState(false);
@@ -669,7 +670,7 @@ export default function AdminPage() {
         let fileName_s = "";
 
         if (image.size) {
-            fileName_s = await uploadFile(questionId_s);
+            fileName_s = await uploadFile(questionId_s, image);
         }
 
         const newQuestion_o = {
@@ -739,23 +740,38 @@ export default function AdminPage() {
         }, 2000);
     }
 
-    async function uploadFile(questionId_s) {
+    async function uploadFile(questionId_s, imageFile_o) {
         const formData_o = new FormData();
 
-        formData_o.append("image", image);
+        formData_o.append("image", imageFile_o);
 
-        const imageType_s = image.name.split(".")[1];
+        const imageType_s = imageFile_o.name.split(".").pop();
 
         const fileName_s = questionId_s + "." + imageType_s;
 
         formData_o.append("fileName", fileName_s);
 
-        await fetch("https://korkort24.com/api/uploads/", {
+        const response_o = await fetch("https://korkort24.com/api/uploads/", {
             method: "POST",
             body: formData_o,
         });
 
+        if (!response_o.ok) {
+            throw new Error("Failed to upload the question image.");
+        }
+
         return fileName_s;
+    }
+
+    async function replaceQuestionImage(questionId_s, imageFile_o) {
+        const imageName_s = await uploadFile(questionId_s, imageFile_o);
+
+        await updateQuestion(questionId_s, (question_o) => ({
+            ...question_o,
+            image: imageName_s,
+        }));
+
+        setImageRevision((revision) => revision + 1);
     }
 
     /**
@@ -1534,11 +1550,46 @@ export default function AdminPage() {
                                                     }
                                                 />
                                                 {question_o.image && (
-                                                    <img
-                                                        className="question-image"
-                                                        src={`https://korkort24.com/api/quizimages/${question_o.image}`}
-                                                        alt={`Image for ${question_o.name}`}
-                                                    />
+                                                    <>
+                                                        <img
+                                                            className="question-image"
+                                                            src={`https://korkort24.com/api/quizimages/${question_o.image}?v=${imageRevision}`}
+                                                            alt={`Image for ${question_o.name}`}
+                                                        />
+                                                        <label
+                                                            htmlFor={`question-image-${question_o.id}`}
+                                                        >
+                                                            Byt bild
+                                                        </label>
+                                                        <Form.Control
+                                                            id={`question-image-${question_o.id}`}
+                                                            type="file"
+                                                            accept="image/*"
+                                                            size="sm"
+                                                            className="mt-2"
+                                                            onChange={async (
+                                                                event,
+                                                            ) => {
+                                                                const input_o =
+                                                                    event.currentTarget;
+                                                                const imageFile_o =
+                                                                    input_o.files?.[0];
+
+                                                                if (
+                                                                    !imageFile_o
+                                                                ) {
+                                                                    return;
+                                                                }
+
+                                                                await replaceQuestionImage(
+                                                                    question_o.id,
+                                                                    imageFile_o,
+                                                                );
+                                                                input_o.value =
+                                                                    "";
+                                                            }}
+                                                        />
+                                                    </>
                                                 )}
                                                 <div className="question-details-answers">
                                                     {question_o.answers.length >
